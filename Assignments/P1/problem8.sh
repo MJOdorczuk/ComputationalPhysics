@@ -49,7 +49,7 @@ while n <= n_max:
             _, us = np.array(data[::2]), np.array(data[1::2])
             err = np.log10(np.abs((us - vs) / us))
             plt.plot(xs, err, label=f'Relative error for n={n}')
-            print(f'For n={n} the maximum relative error is {np.nanmax(err)}')
+            print(f'For n={n} the maximum relative error is {np.nanmax(err[:-1])}')
     n *= 10
 plt.title(f'Relative error ')
 plt.xlabel('x')
